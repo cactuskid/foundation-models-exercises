@@ -1,0 +1,13 @@
+name: foundation-models-course
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - jupyterlab
+  - matplotlib
+  - numpy
+  - pip:
+      - torch
+      - transformers
+      - peft
