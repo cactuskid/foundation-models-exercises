@@ -7,8 +7,10 @@ dependencies:
   - jupyterlab
   - matplotlib
   - numpy
+  - pandas
   - scikit-learn
   - pip:
+      - datasets
       - kagglehub
       - torch
       - transformers
