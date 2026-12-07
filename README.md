@@ -22,15 +22,15 @@ Colab runtimes and installed packages are temporary. Save results to Drive or do
 
 ## Local installation
 
-Install [Miniforge](https://github.com/conda-forge/miniforge), then run:
+Run the setup cells to create a named Miniforge environment, select its kernel, and rerun setup. Alternatively, install [Miniforge](https://github.com/conda-forge/miniforge) and create a shared environment:
 
 ```bash
-conda env create -f environment.yml
-conda activate foundation-models-course
-jupyter lab
+mamba env create -f environment.yml
+mamba run -n foundation-models-course python -m ipykernel install --user --name foundation-models-course --display-name "Python (foundation-models-course)"
+mamba run -n foundation-models-course jupyter lab
 ```
 
-Open a notebook and run its cells in order. ProtBERT requires an internet connection for the first download and substantial memory; a GPU is recommended. For Evo 2, follow the [official setup](https://github.com/ArcInstitute/evo2#setup) in a separate environment and install `jupyterlab`, `datasets`, `pandas`, `scikit-learn`, and `matplotlib`.
+Select that environment's kernel and set `USE_EXISTING_ENV = True` in the notebook's setup cell. ProtBERT requires an internet connection for the first download and substantial memory; a GPU is recommended. For Evo 2, follow the [official setup](https://github.com/ArcInstitute/evo2#setup) in a separate environment, install `jupyterlab`, `datasets`, `pandas`, `scikit-learn`, and `matplotlib`, and use the existing-environment option.
 
 ## Data and results
 

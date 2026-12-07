@@ -5,10 +5,12 @@ dependencies:
   - python=3.12
   - pip
   - jupyterlab
+  - ipykernel
   - matplotlib
   - numpy
   - pandas
   - scikit-learn
+  - tqdm
   - pip:
       - datasets
       - torch
