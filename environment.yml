@@ -11,7 +11,6 @@ dependencies:
   - scikit-learn
   - pip:
       - datasets
-      - kagglehub
       - torch
       - transformers
       - peft
