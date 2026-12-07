@@ -16,7 +16,7 @@ These links open the version on `main`; upload your notebook to use local change
 
 1. Run the Miniforge bootstrap, rerun it after the automatic restart, then run the dependency cell. This setup follows [BioSystemsUM/GNNs](https://github.com/BioSystemsUM/GNNs).
 2. Use CPU for the toy exercises. Select a GPU for ProtBERT.
-3. For Evo 2, select an Ampere-or-newer GPU (e.g. A100 or L4, not T4) and run its optional setup cell. CUDA development tools, a C++ compiler, and sufficient GPU memory are required.
+3. The promoter classifier uses cached embeddings by default. To generate new embeddings, set `get_embeddings = True` in the Evo 2 setup cell and use an Ampere-or-newer GPU (e.g. A100 or L4, not T4), CUDA development tools, a C++ compiler, and sufficient GPU memory.
 
 Colab runtimes and installed packages are temporary. Save results to Drive or download them. The Colab setup and full ProtBERT training have not been verified.
 
@@ -36,6 +36,6 @@ Select that environment's kernel and set `USE_EXISTING_ENV = True` in the notebo
 
 - The [flavivirus CSV](data/flavivirus_export_2026-11-09.csv) comes from [DessimozLab/ESM3di](https://github.com/DessimozLab/ESM3di/blob/master/experiments/analyses/polyprotein_cut/dataset/Amarillovirales/flavivirus_export_2026-11-09.csv). Related sequences and shared accessions must be considered when interpreting train/test results.
 - The promoter exercise uses the [revised Nucleotide Transformer benchmark](https://huggingface.co/datasets/InstaDeepAI/nucleotide_transformer_downstream_tasks_revised). It defaults to sampled train/test splits and keeps the original chromosome-held-out split. Set both sample limits to `None` for the full dataset. Sampled metrics are not directly comparable to full-benchmark results.
-- To reuse promoter embeddings without Evo 2, run the cache-load and classifier cells with `data/promoter_evo2_7b.npz` available. The file is tracked despite an ignore rule; Git ignores do not affect tracked files.
+- To reuse promoter embeddings without Evo 2, run the cache-load and classifier cells. If the file is missing, the notebook downloads it from GitHub.
 
 Check dataset and model terms before reuse. The promoter benchmark does not specify a redistribution license.
